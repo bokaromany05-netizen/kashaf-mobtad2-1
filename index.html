@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كشاف مبتدئ | كشاف.مبتدئ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header animate-enter">
+      <div class="title-group">
+        <h1>كشاف مبتدئ</h1>
+        <span class="emblem">كشاف.مبتدئ</span>
+      </div>
+      <div class="header-actions">
+        <span id="roleBadge" class="role-badge">زائر / شخص عادي</span>
+        <button id="switchRoleBtn" class="btn-ghost" type="button">تغيير الدور</button>
+      </div>
+    </header>
+
+    <!-- شاشة اختيار الدور قبل الدخول -->
+    <section id="gateScreen" class="gate-card animate-enter">
+      <p class="subtitle">دليل الدروس والاجتماعات اليومية</p>
+      <h2>اختار هتدخل بصفتك إيه؟</h2>
+      <p class="gate-hint">الشخص العادي يقدر يقرأ الدليل فوراً، والقائد يدخل بباسورد لإضافة السجلات والحضور.</p>
+
+      <div class="role-grid">
+        <button id="enterMemberBtn" class="role-option member-option" type="button">
+          <span class="role-title">شخص عادي</span>
+          <span class="role-desc">تصفح الدليل والملاحظات بدون باسورد</span>
+        </button>
+
+        <button id="openLeaderLoginBtn" class="role-option leader-option" type="button">
+          <span class="role-title">قائد</span>
+          <span class="role-desc">دخول بباسورد لإضافة درس وحضور</span>
+        </button>
+      </div>
+
+      <div id="leaderAuthBox" class="auth-box hidden">
+        <label for="leaderPassword">باسورد القائد</label>
+        <div class="auth-row">
+          <input id="leaderPassword" type="password" placeholder="147258369" />
+          <button id="confirmLeaderBtn" class="btn-primary" type="button">دخول القائد</button>
+        </div>
+        <p id="authError" class="auth-error hidden">الباسورد غير صحيح، جرب تاني.</p>
+      </div>
+    </section>
+
+    <!-- المحتوى الرئيسي بعد اختيار الدور -->
+    <main id="appWorkspace" class="hidden">
+      <section id="leaderComposer" class="composer animate-enter hidden">
+        <div class="composer-top">
+          <h2>إضافة سجل اجتماع أو درس</h2>
+          <button id="logoutLeaderBtn" class="btn-small-danger" type="button">خروج من وضع القائد</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="lessonTitle">موضوع اليوم / الدرس</label>
+            <input id="lessonTitle" type="text" placeholder="مثال: اجتماع اليوم — الإسعافات والربطات" />
+          </div>
+
+          <div class="field">
+            <label for="lessonCategory">النوع</label>
+            <select id="lessonCategory">
+              <option value="ثقافي">ثقافي</option>
+              <option value="صحي">صحي</option>
+              <option value="كشفي">كشفي</option>
+              <option value="حبال">حبال</option>
+              <option value="اتجاهات">اتجاهات</option>
+              <option value="عام">عام</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="sessionDuration">مدة الاجتماع</label>
+            <input id="sessionDuration" type="text" placeholder="مثال: 45 دقيقة" />
+          </div>
+
+          <div class="field">
+            <label for="attendanceSummary">الحضور</label>
+            <input id="attendanceSummary" type="text" placeholder="مثال: 18 من 22 — طليعة الصقور مكتملة" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lessonNotes">إيه اللي اتاخد النهارده وملاحظات القائد؟</label>
+          <textarea id="lessonNotes" placeholder="اكتب ملخص اللي شرحناه النهارده، وأهم النقاط للكل..."></textarea>
+        </div>
+
+        <button id="addEntryBtn" class="btn-primary full-btn" type="button">نشر في الدليل</button>
+      </section>
+
+      <section class="guide-section animate-enter">
+        <div class="guide-head">
+          <h2>الدليل</h2>
+          <span id="entriesCount" class="count-badge">0 سجلات</span>
+        </div>
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer animate-enter">
+      <span>© Boka Studio</span>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
